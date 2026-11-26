@@ -3,6 +3,7 @@ import './App.css'
 import { useEffect } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { ProjectCase } from './components/ProjectCase'
+import { SempreBemCase } from './components/SempreBemCase'
 import { projects } from './data/projects'
 import { useReveal } from './hooks/useReveal'
 
@@ -15,7 +16,11 @@ function CasePage() {
   const { slug } = useParams()
   const index = projects.findIndex(project => project.slug === slug)
   if (index < 0) return <NotFound />
-  return <><a className="skip-link" href="#conteudo">Pular para o conteúdo</a><Header /><ProjectCase project={projects[index]} nextProject={projects[(index + 1) % projects.length]} /><Footer /></>
+  const nextProject = projects[(index + 1) % projects.length]
+  const content = slug === 'sempre-bem'
+    ? <SempreBemCase nextProject={nextProject} />
+    : <ProjectCase project={projects[index]} nextProject={nextProject} />
+  return <><a className="skip-link" href="#conteudo">Pular para o conteúdo</a><Header />{content}<Footer /></>
 }
 
 function NotFound() {

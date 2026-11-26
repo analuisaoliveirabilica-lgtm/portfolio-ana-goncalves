@@ -51,3 +51,35 @@
 @media (prefers-reduced-motion: reduce) {
     .project-carousel .carousel-viewport { scroll-behavior: auto; }
 }
+
+/* Desktop: with more than three projects, show three at a time with arrows */
+@media (min-width: 701px) {
+    .project-carousel[data-desktop-carousel] .carousel-viewport {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        gap: 25px;
+        grid-auto-columns: calc((100% - 50px) / 3);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        /* Room for the hover lift, which overflow would otherwise clip */
+        padding-top: 8px;
+        margin-top: -8px;
+    }
+    .project-carousel[data-desktop-carousel] .carousel-viewport::-webkit-scrollbar { display: none; }
+    .project-carousel[data-desktop-carousel] .carousel-viewport > .project-card { scroll-snap-align: start; }
+    .project-carousel[data-desktop-carousel] .carousel-viewport:focus-visible { outline: 2px solid var(--dark); outline-offset: 5px; }
+    .project-carousel[data-desktop-carousel] .carousel-controls { display: flex; justify-content: flex-end; margin-top: 28px; }
+    .project-carousel[data-desktop-carousel] .carousel-hint { display: none; }
+    .project-carousel[data-desktop-carousel] .carousel-navigation { display: flex; align-items: center; gap: 14px; }
+    .project-carousel[data-desktop-carousel] .carousel-navigation button {
+        display: grid; place-items: center; width: 48px; height: 48px;
+        border: 1.5px solid var(--dark); border-radius: 50%; background: transparent; color: var(--dark); font-size: 22px; cursor: pointer;
+        transition: background .3s, color .3s;
+    }
+    .project-carousel[data-desktop-carousel] .carousel-navigation button:hover:not(:disabled) { background: var(--dark); color: var(--cream); }
+    .project-carousel[data-desktop-carousel] .carousel-navigation button:disabled { opacity: .35; cursor: default; }
+    .project-carousel[data-desktop-carousel] .carousel-position { font-family: var(--font-heading); font-weight: 700; font-size: 15px; min-width: 64px; text-align: center; }
+}

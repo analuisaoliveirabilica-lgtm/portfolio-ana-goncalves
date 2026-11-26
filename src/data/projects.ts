@@ -271,6 +271,16 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'sempre-bem', name: 'Sempre Bem',
+    description: 'Aplicativo mobile que conecta famílias a cuidadores de idosos qualificados, com solicitação imediata por geolocalização e acompanhamento da rotina de cuidados.',
+    relatedDescription: 'Aplicativo que aproxima famílias e cuidadores de idosos.',
+    card: { kind: 'APP · CUIDADO', style: 'sempre', description: 'Tecnologia que aproxima o cuidado de quem precisa.' },
+    ...emptyCase(),
+    // A página deste case tem layout próprio: src/components/SempreBemCase.tsx
+    type: 'Projeto acadêmico em equipe · Aplicativo mobile',
+    period: '2º semestre de 2026',
+  },
+  {
     slug: 'agenda-facil', name: 'Agenda Fácil',
     description: 'Aplicativo de agendamento de serviços de salão.',
     card: { kind: 'APP · ORGANIZAÇÃO', style: 'agenda', description: 'Mais clareza para organizar o dia e abrir espaço para o que importa.' },

@@ -1302,3 +1302,13 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   .reveal-on .reveal:not(.is-visible) { opacity:1; transform:none }
 }
+
+/* Sempre Bem cover */
+.sempre { background:#E9DCE6 }
+.sempre-phone { padding:0; overflow:hidden; background:#F8F5ED; transform:translateX(-50%) rotate(-8deg) }
+.sempre-phone img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0 }
+.sempre-leaf { position:absolute; bottom:-40px; right:-36px; width:150px; height:255px; color:#A9BD86; transform:rotate(24deg) scaleX(-1) }
+.sempre-logo { position:absolute; left:22px; top:54px; width:74px; height:auto; transform:rotate(-6deg); z-index:1 }
+@media (hover: hover) and (pointer: fine) and (min-width: 701px) {
+  .project-card:hover .sempre-phone { transform:translate(-50%, -8px) rotate(-4deg) }
+}
