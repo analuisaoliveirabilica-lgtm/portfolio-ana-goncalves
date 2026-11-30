@@ -1322,7 +1322,6 @@ h2 {
 .pausa-in-logo { width:118px; height:auto }
 .pausa-in-bloom { width:112px; height:auto }
 .pausa-in span { font-size:9px; line-height:1.35; color:#B9C3F5; font-weight:600 }
-.pausa-cat { position:absolute; z-index:3; width:120px; height:auto; left:50%; top:118px; transform:rotate(-8deg); pointer-events:none }
 
 /* Portal Urbano cover */
 .project-preview.urban { background:#F1E5D3; display:block }
