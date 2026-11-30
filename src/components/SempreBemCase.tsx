@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { projectPath } from '../data/projects'
 import type { Project } from '../data/projects'
@@ -7,23 +8,36 @@ import './SempreBemCase.css'
 const BASE = '/projects/sempre-bem'
 
 type Side = 'AMBOS' | 'FAMÍLIA' | 'CUIDADOR'
-const screens: [Side, string][] = [
-  ['AMBOS', 'Escolha de perfil'],
-  ['FAMÍLIA', 'Perfil da pessoa cuidada'],
-  ['FAMÍLIA', 'Solicitação imediata'],
-  ['FAMÍLIA', 'Profissionais próximos'],
-  ['CUIDADOR', 'Chamado recebido'],
-  ['FAMÍLIA', 'Pagamento via Pix'],
-  ['FAMÍLIA', 'Profissional a caminho'],
-  ['CUIDADOR', 'Código de início'],
-  ['CUIDADOR', 'Atendimento em andamento'],
-  ['CUIDADOR', 'Diário de bordo'],
-  ['CUIDADOR', 'Registro de alimentação'],
-  ['CUIDADOR', 'Registro de medicamentos'],
-  ['FAMÍLIA', 'Família acompanha'],
-  ['CUIDADOR', 'Finalização'],
-  ['FAMÍLIA', 'Avaliação do cuidador'],
+// [lado, título, arquivo em public/projects/sempre-bem/telas/]
+const screens: [Side, string, string][] = [
+  ['AMBOS', 'Escolha de perfil', '01-perfil'],
+  ['FAMÍLIA', 'Perfil da pessoa cuidada', '02-pessoa-cuidada'],
+  ['FAMÍLIA', 'Solicitação imediata', '03-solicitacao'],
+  ['FAMÍLIA', 'Profissionais próximos', '04-profissionais-proximos'],
+  ['CUIDADOR', 'Chamado recebido', '05-chamado-cuidador'],
+  ['FAMÍLIA', 'Pagamento via Pix', '06-pagamento-pix'],
+  ['FAMÍLIA', 'Profissional a caminho', '07-trajeto'],
+  ['CUIDADOR', 'Código de início', '08-codigo-inicio'],
+  ['CUIDADOR', 'Atendimento em andamento', '09-atendimento-andamento'],
+  ['CUIDADOR', 'Diário de bordo', '10-diario-de-bordo'],
+  ['CUIDADOR', 'Registro de alimentação', '11-alimentacao'],
+  ['CUIDADOR', 'Registro de medicamentos', '12-medicamentos'],
+  ['FAMÍLIA', 'Família acompanha', '13-familia-acompanha'],
+  ['CUIDADOR', 'Finalização', '14-finalizar'],
+  ['FAMÍLIA', 'Avaliação do cuidador', '15-avaliacao'],
 ]
+const POPPINS_HREF = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap'
+
+/** Poppins is only used in this case's identity sample, so load it here only. */
+function usePoppins() {
+  useEffect(() => {
+    if (document.querySelector(`link[href="${POPPINS_HREF}"]`)) return
+    const link = document.createElement('link')
+    link.rel = 'stylesheet'
+    link.href = POPPINS_HREF
+    document.head.appendChild(link)
+  }, [])
+}
 const sideClass: Record<Side, string> = { AMBOS: 'both', FAMÍLIA: 'family', CUIDADOR: 'carer' }
 
 const swatches = [
@@ -41,6 +55,7 @@ function ArrowIcon() {
 
 export function SempreBemCase({ nextProject }: { nextProject: Project }) {
   useReveal()
+  usePoppins()
   return <main id="conteudo" className="sb-case container" tabIndex={-1}>
     <nav className="sb-crumb" aria-label="Você está em"><Link to="/">Início</Link><span aria-hidden="true">/</span><Link to="/#projetos">Projetos</Link><span aria-hidden="true">/</span><span aria-current="page">Sempre Bem</span></nav>
 
@@ -58,8 +73,8 @@ export function SempreBemCase({ nextProject }: { nextProject: Project }) {
         </div>
       </div>
       <div className="sb-art reveal">
-        <img className="sb-art-banner" src={`${BASE}/banner-hero.jpg`} alt="Ilustração em aquarela de uma cuidadora com uma senhora idosa e a filha, ao lado do app Sempre Bem" />
-        <div className="sb-mark"><img src={`${BASE}/logo-sempre-bem.png`} alt="Logo do Sempre Bem" /><span>Mais tranquilidade para sua família.</span></div>
+        <img className="sb-art-banner" src={`${BASE}/banner-1.jpg`} alt="Ilustração em aquarela de uma cuidadora com uma senhora idosa e a filha, ao lado do app Sempre Bem" />
+        <div className="sb-mark"><img src={`${BASE}/logo-sem-fundo.png`} alt="Logo do Sempre Bem" /><span>Mais tranquilidade para sua família.</span></div>
       </div>
     </section>
 
@@ -124,10 +139,10 @@ export function SempreBemCase({ nextProject }: { nextProject: Project }) {
         <h2 id="sb-jornada" className="reveal">A jornada, tela a tela.</h2>
         <p className="sb-lead reveal">Quinze momentos do app, na ordem em que acontecem: da escolha de perfil até a avaliação do cuidador. Prints reais da aplicação.</p>
         <div className="sb-screens">
-          {screens.map(([side, title], index) => {
+          {screens.map(([side, title, file], index) => {
             const n = String(index + 1).padStart(2, '0')
             return <figure className="sb-scr" key={n}>
-              <div className="sb-phone"><img src={`${BASE}/telas/${n}.jpg`} alt={`Tela do Sempre Bem: ${title}`} loading="lazy" /></div>
+              <div className="sb-phone"><img src={`${BASE}/telas/${file}.jpg`} alt={`Tela do Sempre Bem: ${title}`} loading="lazy" /></div>
               <figcaption><span className={`sb-who sb-who-${sideClass[side]}`}>{side}</span><span className="sb-sn">{n}</span><strong>{title}</strong></figcaption>
             </figure>
           })}
@@ -156,12 +171,12 @@ export function SempreBemCase({ nextProject }: { nextProject: Project }) {
         <p className="sb-lead reveal">Humana, acolhedora e confiável. O logo escreve "Sempre bem" à mão formando um coração, e as ilustrações em aquarela trazem cenas reais de cuidado, com folhagens e formas orgânicas.</p>
         <div className="sb-swatches reveal">{swatches.map(([name, hex]) => <div className="sb-sw" key={hex}><span style={{ background: hex }} /><strong>{name}</strong><code>{hex}</code></div>)}</div>
         <div className="sb-type reveal">
-          <img src={`${BASE}/logo-sempre-bem.png`} alt="Logo Sempre Bem" />
+          <img src={`${BASE}/logo-sem-fundo.png`} alt="Logo Sempre Bem" />
           <div><p className="sb-eb">Tipografia</p><p className="sb-type-name">Poppins</p><p className="sb-type-weights">Regular · Medium · SemiBold · Bold</p></div>
         </div>
         <div className="sb-banners reveal">
-          <img src={`${BASE}/banner-autonomia.jpg`} alt="Banner do Sempre Bem: Rotina com mais autonomia" loading="lazy" />
-          <img src={`${BASE}/banner-cuidado.jpg`} alt="Banner do Sempre Bem: Cuidado que aproxima" loading="lazy" />
+          <img src={`${BASE}/banner-2.jpg`} alt="Banner do Sempre Bem: Rotina com mais autonomia" loading="lazy" />
+          <img src={`${BASE}/banner-3.jpg`} alt="Banner do Sempre Bem: Cuidado que aproxima" loading="lazy" />
         </div>
       </div>
     </section>
@@ -177,9 +192,9 @@ export function SempreBemCase({ nextProject }: { nextProject: Project }) {
       </div>
     </section>
 
-    <Link className="sb-next reveal" to={projectPath(nextProject.slug)}>
-      <div><p className="sb-eb">Próximo projeto</p><p className="sb-next-name">{nextProject.name}</p></div>
-      <span className="sb-btn">Ver projeto <ArrowIcon /></span>
-    </Link>
+    <nav className="case-pagination sb-pagination" aria-label="Navegação entre projetos">
+      <Link className="text-link" to="/#projetos">← Voltar aos projetos</Link>
+      <Link className="case-next" to={projectPath(nextProject.slug)}><span className="eyebrow">PRÓXIMO PROJETO</span><span>{nextProject.name} <span aria-hidden="true">→</span></span></Link>
+    </nav>
   </main>
 }
